@@ -153,7 +153,7 @@
         <li><h3>Answer a few questions</h3>
           <p>Your browser opens and asks for your name, who should help you, where to keep your notes, whether to talk out loud, and which AI to use. You can change your mind later in Settings.</p></li>
         <li><h3>Sit down</h3>
-          <p>From now on, open it with the <b>Kitchen Table</b> icon. To update, do step 1 again. If you ever remove it, your notes stay.</p></li>
+          <p>From now on, open it with the <b>Kitchen Table</b> icon. To update, do step 1 again.</p></li>
       </ol>
       <details><summary>Let your AI tool set it up with you</summary>
         <p>It creates your notes folder, fills it in through a short conversation and installs the app. <a href="https://github.com/cttech360/kitchen-table-os/archive/refs/heads/main.zip">Download the folder</a>, unpack it and open it in your tool. In <b>Claude Code</b>, type:</p>
@@ -162,6 +162,13 @@
         <div class="cmd"><pre>Read AGENTS.md and set up Kitchen Table with me.</pre><button type="button">Copy</button></div></details>
       <details><summary>Run it on a server, or on a Mac with an Intel chip</summary>
         <p>Use <a href="https://docs.docker.com/get-started/get-docker/">Docker</a>. <a href="https://github.com/cttech360/kitchen-table-os/archive/refs/heads/main.zip">Download the folder</a>, unpack it and run <code>./start.sh</code> in it, or <code>start.cmd</code> on Windows. It checks what is missing and opens the page. The <a href="https://github.com/cttech360/kitchen-table-os#or-with-docker">guide</a> also covers cloud servers.</p></details>
+      <details><summary>Remove it again</summary>
+        <p>This removes the app, its settings and saved keys. Your notes folder stays; delete it yourself if you want it gone too.</p>
+        <p><b>On Windows</b>, open <b>Settings</b>, <b>Apps</b>, <b>Installed apps</b>, find <b>Kitchen Table</b> and choose <b>Uninstall</b>. A window asks if you are sure: type <b>y</b> and press Enter.</p>
+        <p><b>On a Mac</b>, paste this in Terminal:</p>
+        <div class="cmd"><pre>sh ~/Library/Application\ Support/KitchenTable/app/install.sh uninstall</pre><button type="button">Copy</button></div>
+        <p><b>On Linux</b>:</p>
+        <div class="cmd"><pre>sh ~/.local/share/kitchen-table/app/install.sh uninstall</pre><button type="button">Copy</button></div></details>
       <p>Kitchen Table is free and <a href="https://github.com/cttech360/kitchen-table-os">open source</a> under the MIT license.</p>
     </div>
   </section>
