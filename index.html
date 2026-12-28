@@ -5,18 +5,52 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kitchen Table OS: your plans in one place, on your own computer</title>
 <meta name="description" content="A private home page for your life: plain-text notes, to-dos and reminders, with an AI assistant you can talk to. Runs on your own computer.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kitchentableos.github.io/">
+<meta property="og:title" content="Kitchen Table OS">
+<meta property="og:description" content="Your plans, to-dos and notes on one private page, with an assistant who has read them. Runs on your own computer.">
+<meta property="og:image" content="https://kitchentableos.github.io/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A blue gingham tablecloth with a mug of coffee and a notepad, and the words: Run your life from the kitchen table.">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { /* follows the device */ }</script>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="bar"><a class="brand" href="#top">Kitchen Table OS</a><nav aria-label="On this page"><a href="#day">A day with it</a><a href="#files">Your files</a><a href="#private">Privacy</a><a href="#ai">Which AI</a><a href="#get">Set it up</a></nav></header>
+<header class="bar"><a class="brand" href="#top">Kitchen Table OS</a><nav aria-label="On this page"><a href="#day">A day with it</a><a href="#files">Your files</a><a href="#private">Privacy</a><a href="#ai">Which AI</a><a href="#get">Set it up</a><button id="theme" type="button" hidden></button></nav></header>
 
 <main id="top">
   <section class="cloth">
-    <div class="intro">
-      <h1>Run your life from the kitchen&nbsp;table.</h1>
-      <p>Your plans, to-dos and notes on one private page, with an assistant who has read them. It runs on your own computer and works on your phone.</p>
-      <p><a class="go" href="#get">Set it up</a></p>
+    <div class="setting">
+      <div class="intro">
+        <h1>Run your life from the kitchen&nbsp;table.</h1>
+        <p>Your plans, to-dos and notes on one private page, with an assistant who has read them. It runs on your own computer and works on your phone.</p>
+        <p><a class="go" href="#get">Set it up</a></p>
+      </div>
+      <svg class="things" viewBox="0 0 470 420" aria-hidden="true">
+        <defs><radialGradient id="coffee" cx=".4" cy=".35"><stop offset="0" stop-color="#7a4a2b"/><stop offset="1" stop-color="#3b2114"/></radialGradient></defs>
+        <g transform="rotate(5 160 230)">
+          <rect class="shade" x="38" y="70" width="236" height="318" rx="5"/>
+          <rect class="sheet" x="30" y="58" width="236" height="318" rx="5"/>
+          <path class="binding" d="M30 63a5 5 0 015-5h226a5 5 0 015 5v25H30z"/>
+          <path class="rule" d="M30 138h236M30 176h236M30 214h236M30 252h236M30 290h236M30 328h236"/>
+          <g class="hand"><text x="50" y="131" textLength="52" lengthAdjust="spacingAndGlyphs">Today</text><text x="78" y="169" textLength="131" lengthAdjust="spacingAndGlyphs">Call the dentist</text><text x="78" y="207" textLength="76" lengthAdjust="spacingAndGlyphs">Price list</text><text x="78" y="245" textLength="156" lengthAdjust="spacingAndGlyphs">Measure shed wall</text><text x="78" y="283" textLength="151" lengthAdjust="spacingAndGlyphs">Dinner with Sam</text></g>
+          <path class="box" d="M52 156h13v13H52zM52 194h13v13H52zM52 232h13v13H52zM52 270h13v13H52z"/>
+          <path class="tick" d="M50 162l7 8 15-21M50 200l7 8 15-21"/>
+        </g>
+        <g>
+          <circle class="shade" cx="372" cy="142" r="86"/><circle class="saucer" cx="366" cy="132" r="86"/><circle class="well" cx="366" cy="132" r="62"/>
+          <path class="handle" d="M404 92l34-34"/>
+          <circle class="cup" cx="366" cy="132" r="54"/><circle cx="366" cy="132" r="45" fill="url(#coffee)"/><path class="shine" d="M336 118a34 34 0 0118-19"/>
+        </g>
+        <g transform="rotate(-58 372 322)">
+          <rect class="shade" x="284" y="326" width="164" height="13" rx="3"/>
+          <rect x="280" y="315" width="14" height="14" rx="3" fill="#d98a86"/><rect x="293" y="315" width="10" height="14" fill="#b9c2cb"/><rect x="303" y="315" width="118" height="14" fill="#f3b82f"/><path d="M303 319.500h118" stroke="#d99c14" stroke-width="2"/><path d="M421 315l25 7-25 7z" fill="#ecd3ac"/><path d="M438 319.700l8 2.300-8 2.300z" fill="#2b3440"/>
+        </g>
+      </svg>
     </div>
     <figure class="screen">
       <iframe id="demo" title="Clickable demo of Kitchen Table OS" src="demo/index.html"></iframe>
@@ -59,9 +93,9 @@
     <div>
       <h2>Pick who sits at the table</h2>
       <p><b>Norm</b> is easygoing and plain-spoken. <b>Sterling</b> is a composed British butler. Give either one your own name, voice, look and color.</p>
-      <p>Listening and speaking both happen on your computer, not in the cloud.</p>
+      <p>Listening and speaking both happen on your computer, not in the cloud. These clips are the app's own computer-made voices.</p>
     </div>
-    <div class="faces"><figure><canvas data-look="globe" data-color="gold" aria-hidden="true"></canvas><figcaption>Norm</figcaption></figure><figure><canvas data-look="rings" data-color="cyan" aria-hidden="true"></canvas><figcaption>Sterling</figcaption></figure></div>
+    <div class="faces"><figure><canvas data-look="globe" data-color="gold" aria-hidden="true"></canvas><figcaption>Norm</figcaption><button type="button" class="hear" data-clip="audio/norm.m4a" data-who="Norm">Hear Norm</button></figure><figure><canvas data-look="rings" data-color="cyan" aria-hidden="true"></canvas><figcaption>Sterling</figcaption><button type="button" class="hear" data-clip="audio/sterling.m4a" data-who="Sterling">Hear Sterling</button></figure></div>
   </section>
 
   <section id="files" class="wrap two">

@@ -13,3 +13,24 @@ for (const b of document.querySelectorAll('.cmd button')) b.addEventListener('cl
   try { await navigator.clipboard.writeText(pre.textContent); b.textContent = 'Copied'; } catch (e) { getSelection().selectAllChildren(pre); b.textContent = 'Selected'; }
   setTimeout(() => { b.textContent = 'Copy'; }, 1800);
 });
+
+/* Day or evening: the device decides until somebody uses the switch */
+const theme = document.querySelector('#theme'), device = matchMedia('(prefers-color-scheme:dark)');
+const isDark = () => (document.documentElement.dataset.theme || (device.matches ? 'dark' : 'light')) === 'dark';
+const label = () => { theme.textContent = isDark() ? 'Light' : 'Dark'; theme.setAttribute('aria-label', `Switch to the ${isDark() ? 'light' : 'dark'} theme`); theme.hidden = false; };
+theme.addEventListener('click', () => {
+  const next = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (e) { /* only for this visit then */ }
+  label();
+});
+device.addEventListener('change', label); label();
+
+/* One voice at a time; the same button stops it */
+const player = new Audio(); let playing = null;
+const quiet = () => { if (playing) playing.textContent = 'Hear ' + playing.dataset.who; playing = null; player.pause(); };
+player.addEventListener('ended', quiet);
+for (const b of document.querySelectorAll('.hear')) b.addEventListener('click', async () => {
+  const again = playing === b; quiet(); if (again) return;
+  playing = b; b.textContent = 'Stop'; player.src = b.dataset.clip;
+  try { await player.play(); } catch (e) { if (e.name !== 'AbortError' && playing === b) { quiet(); b.textContent = 'No sound here'; } }
+});
