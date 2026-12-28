@@ -240,7 +240,7 @@ async function settingsPage() {
     s.native && programCard(s))];
 }
 /* Reaching Kitchen Table from a phone: the command with the right number in it, and who gets in */
-const GUIDES = 'https://github.com/cttech360/kitchen-table-os/blob/main/docs/';
+const GUIDES = 'https://github.com/kitchentableos/kitchen-table-os/blob/main/docs/';
 function devicesCard(s, put) {
   const demo = s.version === 'demo', local = demo || ['localhost', '127.0.0.1'].includes(location.hostname), list = (t) => t.split(/[\s,]+/).filter(Boolean);
   const many = (k, props) => { const i = h('input', {type: 'text', value: s[k].join(', '), spellcheck: false, ...props}); i.addEventListener('change', () => put({[k]: list(i.value)})); return i; };

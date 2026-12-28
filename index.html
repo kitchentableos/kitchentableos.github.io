@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="bar"><a class="brand" href="#top">Kitchen Table OS</a><nav aria-label="On this page"><a href="#day">A day with it</a><a href="#files">Your files</a><a href="#yours">Make it yours</a><a href="#private">Privacy</a><a href="#ai">Which AI</a><a href="#get">Set it up</a><a href="#phone">On your phone</a><a href="https://github.com/cttech360/kitchen-table-os">GitHub</a><button id="theme" type="button" hidden></button></nav></header>
+<header class="bar"><a class="brand" href="#top">Kitchen Table OS</a><nav aria-label="On this page"><a href="#day">A day with it</a><a href="#files">Your files</a><a href="#yours">Make it yours</a><a href="#private">Privacy</a><a href="#ai">Which AI</a><a href="#get">Set it up</a><a href="#phone">On your phone</a><a href="https://github.com/kitchentableos/kitchen-table-os">GitHub</a><button id="theme" type="button" hidden></button></nav></header>
 
 <main id="top">
   <section class="cloth">
@@ -170,24 +170,24 @@
       <ol class="steps">
         <li><h3>Install it</h3>
           <h4>On Windows</h4>
-          <p><a class="go" href="https://github.com/cttech360/kitchen-table-os/archive/refs/heads/main.zip">Download for Windows</a></p>
+          <p><a class="go" href="https://github.com/kitchentableos/kitchen-table-os/archive/refs/heads/main.zip">Download for Windows</a></p>
           <p>Right-click the downloaded file and choose <b>Extract All</b>. In the new folder, double-click <b>Install Kitchen Table</b>.</p>
           <p class="note">Windows may warn about an unknown publisher, because we have not paid for a certificate. Choose <b>More info</b>, then <b>Run anyway</b>.</p>
           <h4>On a Mac or Linux</h4>
           <p>Open Terminal, paste this and press Enter:</p>
-          <div class="cmd"><pre>curl -fsSL https://raw.githubusercontent.com/cttech360/kitchen-table-os/main/install.sh | sh</pre><button type="button">Copy</button></div></li>
+          <div class="cmd"><pre>curl -fsSL https://raw.githubusercontent.com/kitchentableos/kitchen-table-os/main/install.sh | sh</pre><button type="button">Copy</button></div></li>
         <li><h3>Answer a few questions</h3>
           <p>Your browser opens and asks for your name, who should help you, where to keep your notes, whether to talk out loud, and which AI to use. You can change your mind later in Settings.</p></li>
         <li><h3>Sit down</h3>
           <p>From now on, open it with the <b>Kitchen Table</b> icon. To update, do step 1 again.</p></li>
       </ol>
       <details><summary>Let your AI tool set it up with you</summary>
-        <p>It creates your notes folder, fills it in through a short conversation and installs the app. <a href="https://github.com/cttech360/kitchen-table-os/archive/refs/heads/main.zip">Download the folder</a>, unpack it and open it in your tool. In <b>Claude Code</b>, type:</p>
+        <p>It creates your notes folder, fills it in through a short conversation and installs the app. <a href="https://github.com/kitchentableos/kitchen-table-os/archive/refs/heads/main.zip">Download the folder</a>, unpack it and open it in your tool. In <b>Claude Code</b>, type:</p>
         <div class="cmd"><pre>/setup</pre><button type="button">Copy</button></div>
         <p>In <b>Codex, Gemini CLI, Cursor</b> or another one, say:</p>
         <div class="cmd"><pre>Read AGENTS.md and set up Kitchen Table with me.</pre><button type="button">Copy</button></div></details>
       <details><summary>Run it on a server, or on a Mac with an Intel chip</summary>
-        <p>Use <a href="https://docs.docker.com/get-started/get-docker/">Docker</a>. <a href="https://github.com/cttech360/kitchen-table-os/archive/refs/heads/main.zip">Download the folder</a>, unpack it and run <code>./start.sh</code> in it, or <code>start.cmd</code> on Windows. It checks what is missing and opens the page. The <a href="https://github.com/cttech360/kitchen-table-os#or-with-docker">guide</a> also covers cloud servers.</p></details>
+        <p>Use <a href="https://docs.docker.com/get-started/get-docker/">Docker</a>. <a href="https://github.com/kitchentableos/kitchen-table-os/archive/refs/heads/main.zip">Download the folder</a>, unpack it and run <code>./start.sh</code> in it, or <code>start.cmd</code> on Windows. It checks what is missing and opens the page. The <a href="https://github.com/kitchentableos/kitchen-table-os#or-with-docker">guide</a> also covers cloud servers.</p></details>
       <details><summary>Remove it again</summary>
         <p>This removes the app, its settings and saved keys. Your notes folder stays; delete it yourself if you want it gone too.</p>
         <p><b>On Windows</b>, open <b>Settings</b>, <b>Apps</b>, <b>Installed apps</b>, find <b>Kitchen Table</b> and choose <b>Uninstall</b>. A window asks if you are sure: type <b>y</b> and press Enter.</p>
@@ -195,7 +195,7 @@
         <div class="cmd"><pre>sh ~/Library/Application\ Support/KitchenTable/app/install.sh uninstall</pre><button type="button">Copy</button></div>
         <p><b>On Linux</b>:</p>
         <div class="cmd"><pre>sh ~/.local/share/kitchen-table/app/install.sh uninstall</pre><button type="button">Copy</button></div></details>
-      <p>Kitchen Table is free and <a href="https://github.com/cttech360/kitchen-table-os">open source</a> under the MIT license.</p>
+      <p>Kitchen Table is free and <a href="https://github.com/kitchentableos/kitchen-table-os">open source</a> under the MIT license.</p>
     </div>
   </section>
 
@@ -207,10 +207,10 @@
       <li><h3>Get your private address</h3><p>In Kitchen Table, open <b>Settings</b>, <b>Phone and other devices</b>. It shows one command. Run it in a terminal on that computer, and you get an address that ends in <b>ts.net</b>. The first time, it may ask you to switch on HTTPS.</p></li>
       <li><h3>Open it on your phone</h3><p>Go to that address with Tailscale switched on, then add it to your home screen. The microphone and notifications work there too. Leave the computer on: your phone talks to it directly.</p></li>
     </ol>
-    <p>The <a href="https://github.com/cttech360/kitchen-table-os/blob/main/docs/tailscale.md">full guide</a> also covers sharing a network with others. Prefer <b>NetBird</b>, or an address in <b>your own domain</b>? That takes a domain and a small web server: <a href="https://github.com/cttech360/kitchen-table-os/blob/main/docs/own-domain.md">here is how</a>.</p>
+    <p>The <a href="https://github.com/kitchentableos/kitchen-table-os/blob/main/docs/tailscale.md">full guide</a> also covers sharing a network with others. Prefer <b>NetBird</b>, or an address in <b>your own domain</b>? That takes a domain and a small web server: <a href="https://github.com/kitchentableos/kitchen-table-os/blob/main/docs/own-domain.md">here is how</a>.</p>
   </section>
 </main>
-<footer class="wrap"><p><a href="https://github.com/cttech360/kitchen-table-os">All project files are on GitHub</a>: the app, the notes template and the guides.</p>
+<footer class="wrap"><p><a href="https://github.com/kitchentableos/kitchen-table-os">All project files are on GitHub</a>: the app, the notes template and the guides.</p>
   <p>Speech is English only and weather covers the United States only, for now. One table, one person.</p></footer>
 <script src="demo/hud.js"></script>
 <script src="site.js"></script>
