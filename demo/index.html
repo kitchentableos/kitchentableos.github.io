@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>Kitchen Table OS demo</title><meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<nav id="nav" aria-label="Pages">
+  <div id="brand"><span class="dot"></span><b class="ainame">Norm</b></div>
+  <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="#projects"><svg viewBox="0 0 24 24"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v12h-4z"/></svg>Projects</a>
+  <a href="#notes"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>Notes</a>
+  <a href="#settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M10 14v6"/></svg>Settings</a>
+  <button id="opentalk" aria-label="Open the assistant"><span class="dot"></span>Talk</button>
+</nav>
+<main id="page" tabindex="-1"></main>
+<aside id="talk" aria-label="Assistant">
+  <header><b class="ainame">Norm</b><span id="state" role="status">ready</span><button id="fresh" class="quiet">New chat</button><button id="closetalk" class="quiet" aria-label="Close">✕</button></header>
+  <canvas id="hud" aria-hidden="true"></canvas>
+  <div id="log" aria-live="polite"></div>
+  <div id="hints"></div>
+  <div id="plan" hidden>Using ChatGPT plan · <a href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">Manage usage</a></div>
+  <form id="ask">
+    <input id="typed" autocomplete="off" maxlength="4000" placeholder="Ask or tell me something" aria-label="Message">
+    <button id="mic" type="button" aria-label="Talk" title="Talk" hidden><svg viewBox="0 0 24 24"><path d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+    <button id="send" class="main">Send</button>
+  </form>
+</aside>
+<div id="toast" role="status"></div>
+<script src="mock.js"></script>
+<script src="hud.js"></script>
+<script src="app.js"></script>
+<script src="talk.js"></script>
+</body>
+</html>

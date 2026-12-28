@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kitchen Table OS: your plans in one place, on your own computer</title>
+<meta name="description" content="A private home page for your life: plain-text notes, to-dos and reminders, with an AI assistant you can talk to. Runs on your own computer.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="#top">Kitchen Table OS</a><nav aria-label="On this page"><a href="#day">A day with it</a><a href="#files">Your files</a><a href="#private">Privacy</a><a href="#ai">Which AI</a><a href="#get">Set it up</a></nav></header>
+
+<main id="top">
+  <section class="cloth">
+    <div class="intro">
+      <h1>Run your life from the kitchen&nbsp;table.</h1>
+      <p>Your plans, to-dos and notes on one private page, with an assistant who has read them. It runs on your own computer and works on your phone.</p>
+      <p><a class="go" href="#get">Set it up</a></p>
+    </div>
+    <figure class="screen">
+      <iframe id="demo" title="Clickable demo of Kitchen Table OS" src="demo/index.html"></iframe>
+      <a class="phonedemo" href="demo/index.html"><img src="img/phone-home.png" width="390" height="844" alt="The home page on a phone: this week's to-dos, what is coming up, calendar and weather"><span>Open the demo</span></a>
+      <figcaption>This is the real app with a made-up person's notes and scripted answers. Click anything. Nothing you type leaves your browser.</figcaption>
+    </figure>
+    <div class="tries" hidden>
+      <span>Ask it:</span>
+      <button>Brief me on my day.</button><button>What is overdue?</button><button>Remind me tomorrow at 9 to call the dentist.</button><button>Let's wrap up my day.</button>
+    </div>
+  </section>
+
+  <section id="day" class="wrap">
+    <h2>A day with it</h2>
+    <div class="moments">
+      <article>
+        <h3>Over coffee</h3>
+        <p>Say “brief me”. You hear what is on the calendar, what is late and what matters this week, in about five sentences.</p>
+        <blockquote>The parts delivery comes at 9:30, and dinner with Sam is at 6. The back wall for the shed is two days late, and rain is likely tonight, so I would do that one first.</blockquote>
+      </article>
+      <article>
+        <h3>While you are busy</h3>
+        <p>Tell it things by voice or by typing. It adds the to-do, sets the reminder or finds the note. Every change shows up as a card you can undo.</p>
+        <div class="chip"><div><b>Call the dentist</b><small>Tomorrow at 9 AM</small></div><span>Undo</span></div>
+      </article>
+      <article>
+        <h3>After dinner</h3>
+        <p>Say “let's wrap up my day”. It asks what else happened and writes it in today's log, so a month from now you can look back.</p>
+        <pre>## Done
+- Sent the spring price list
+- Measured the back wall
+
+## Next
+- Get a quote for the roof</pre>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap two">
+    <div>
+      <h2>Pick who sits at the table</h2>
+      <p><b>Norm</b> is easygoing and plain-spoken. <b>Sterling</b> is a composed British butler. Give either one your own name, voice, look and color.</p>
+      <p>Listening and speaking both happen on your computer, not in the cloud.</p>
+    </div>
+    <div class="faces"><figure><canvas data-look="globe" data-color="gold" aria-hidden="true"></canvas><figcaption>Norm</figcaption></figure><figure><canvas data-look="rings" data-color="cyan" aria-hidden="true"></canvas><figcaption>Sterling</figcaption></figure></div>
+  </section>
+
+  <section id="files" class="wrap two">
+    <dl class="tree">
+      <dt>context/</dt><dd>who you are, how you like to work</dd>
+      <dt>os/</dt><dd>this week, and one file per project</dd>
+      <dt>worklog/</dt><dd>one short entry per day</dd>
+      <dt>knowledge/</dt><dd>notes and decisions worth keeping</dd>
+      <dt>templates/</dt><dd>starting points for new notes</dd>
+      <dt>archive/</dt><dd>finished things</dd>
+    </dl>
+    <div>
+      <h2>Your notes are just files</h2>
+      <p>Everything lives in one ordinary folder of text files. Open it in Obsidian, Notepad or any other editor, and change things there if you like. The app picks it up.</p>
+      <p>Stop using the app, and you still have all of it. You can also use only the folder: it comes with a morning brief, a wrap-up and a weekly review for Claude Code and other AI tools.</p>
+    </div>
+  </section>
+
+  <section id="private" class="wrap">
+    <h2>What leaves your computer</h2>
+    <table>
+      <tr><th scope="row">Your notes and settings</th><td>Stay in a folder and a Docker volume on your computer.</td></tr>
+      <tr><th scope="row">A question to the assistant</th><td>Goes to the AI service you chose, with your open to-dos and reminders, what you wrote about yourself, and the notes it looks up for the answer. With a model on your own computer, it goes nowhere.</td></tr>
+      <tr><th scope="row">Your voice</th><td>Is turned into text on your computer. The recording goes nowhere.</td></tr>
+      <tr><th scope="row">Weather, calendar, notifications</th><td>Off until you switch them on. The weather service gets a rough location, and notifications travel encrypted.</td></tr>
+      <tr><th scope="row">Your phone</th><td>Connects through Tailscale, a private network between your own devices. Nothing is opened to the internet.</td></tr>
+    </table>
+  </section>
+
+  <section id="ai" class="wrap">
+    <h2>Bring the AI you like</h2>
+    <p>Pick one in Settings and switch whenever you want. Notes, to-dos and reminders work without any.</p>
+    <table>
+      <tr><th scope="row">Claude</th><td>With an Anthropic API key. Kitchen Table was made with it, so start here if you have no preference.</td></tr>
+      <tr><th scope="row">ChatGPT plan</th><td>Sign in with your ChatGPT account, no key needed. OpenAI is still trying this out, and it may not work for every account.</td></tr>
+      <tr><th scope="row">OpenAI</th><td>With an OpenAI API key.</td></tr>
+      <tr><th scope="row">Gemini</th><td>With a Gemini API key. If you use it for free, Google may use what you send, so switch on billing for private notes.</td></tr>
+      <tr><th scope="row">On your computer</th><td>With Ollama or LM Studio. Nothing leaves your computer, but it needs a strong one. Experimental.</td></tr>
+    </table>
+  </section>
+
+  <section id="get" class="cloth small">
+    <div class="intro">
+      <h2>Set it up</h2>
+      <p>You need a Windows, Mac or Linux computer. An AI tool that can work in a folder does the rest with you: it checks what is missing, creates your notes folder, fills it in through a short conversation and starts the app.</p>
+      <ol class="steps">
+        <li><h3>Get the folder</h3>
+          <div class="cmd"><pre>git clone https://github.com/cttech360/kitchen-table-os.git
+cd kitchen-table-os</pre><button type="button">Copy</button></div>
+          <p class="note">Kitchen Table is being tried out by a few friends first. If GitHub says “not found”, ask the person who sent you here for access.</p></li>
+        <li><h3>Ask your AI tool to set it up</h3>
+          <p>In <b>Claude Code</b>, open the folder and type:</p>
+          <div class="cmd"><pre>/setup</pre><button type="button">Copy</button></div>
+          <p>In <b>Codex, Gemini CLI, Cursor</b> or another one, say:</p>
+          <div class="cmd"><pre>Read AGENTS.md and set up Kitchen Table with me.</pre><button type="button">Copy</button></div></li>
+      </ol>
+      <p><b>No AI tool?</b> On Windows, double-click <code>start.cmd</code>. On a Mac or Linux, run <code>./start.sh</code>. It helps you get <a href="https://docs.docker.com/get-started/get-docker/">Docker</a>, which Kitchen Table runs in, and opens the page. Add <code>demo</code> to look around with a made-up person's notes first.</p>
+      <p>Kitchen Table is free and open source under the MIT license.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><p>Speech is English only and weather covers the United States only, for now. One table, one person.</p></footer>
+<script src="demo/hud.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

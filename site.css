@@ -1,0 +1,84 @@
+:root{--ink:#16263a;--soft:#4a5d73;--blue:#2c5c93;--line:#cfdbe8;--gold:#f3b82f;--paper:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Avenir Next","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,72px);letter-spacing:-.025em}
+h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.015em;margin-bottom:18px}
+h3{font-size:22px;margin-bottom:8px}
+p{margin:0 0 14px;max-width:62ch}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:84px 28px 0}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 28px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.bar nav{display:flex;gap:22px}
+.bar nav a{color:var(--soft);text-decoration:none;font-size:16px}
+.bar nav a:hover{color:var(--ink);text-decoration:underline}
+
+/* the tablecloth: blue gingham, two translucent stripes that darken where they cross */
+.cloth{--g:44px;padding:56px 28px 44px;background-color:#fff;background-image:linear-gradient(90deg,rgba(44,92,147,.2) 50%,transparent 50%),linear-gradient(rgba(44,92,147,.2) 50%,transparent 50%);background-size:var(--g) var(--g);background-position:center top}
+.intro{max-width:1160px;margin:0 auto 34px;background:#fff;border-radius:6px;padding:34px 38px;width:fit-content}
+.intro h1{max-width:13ch}
+.intro p{font-size:20px;margin:16px 0 0;max-width:54ch}
+.cloth.small{margin-top:96px;padding:60px 28px}
+.cloth.small .intro{margin-bottom:0;max-width:760px}
+.cloth.small .intro p{font-size:18px}
+.screen{max-width:1320px;margin:0 auto}
+.screen iframe{display:block;width:100%;height:720px;border:10px solid #1b222b;border-radius:18px;background:#0b0f14;box-shadow:0 24px 50px -18px rgba(16,34,58,.55)}
+.screen figcaption{background:#fff;border-radius:6px;padding:8px 16px;width:fit-content;margin:16px auto 0;font-size:16px;color:var(--soft);text-align:center}
+.phonedemo{display:none}
+.tries{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:14px}
+.tries[hidden]{display:none}
+.tries span{background:#fff;padding:6px 12px;border-radius:6px;font-weight:600}
+.tries button{font:inherit;font-size:16px;background:var(--gold);color:var(--ink);border:0;border-radius:6px;padding:9px 16px;cursor:pointer;font-weight:600}
+.tries button:hover{background:#ffd05e}
+
+.moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:30px}
+.moments article{border-top:4px solid var(--blue);padding-top:18px}
+blockquote{margin:18px 0 0;padding:16px 18px;background:#eef4fa;border-radius:14px 14px 14px 3px;font-size:17px}
+pre{margin:18px 0 0;background:#f3f6f9;border:1px solid var(--line);border-radius:6px;padding:16px 18px;font:15px/1.6 ui-monospace,Consolas,monospace;overflow:auto}
+.chip{display:flex;justify-content:space-between;align-items:center;margin-top:18px;background:#121922;color:#e8eef4;border-left:4px solid var(--gold);border-radius:9px;padding:12px 16px}
+.chip small{display:block;color:#94a5b5}
+.chip span{border:1px solid #35485c;border-radius:8px;padding:4px 12px;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;align-items:center}
+.faces{display:grid;grid-template-columns:1fr 1fr;background:#0b0f14;border-radius:18px;padding:20px 12px 14px;color:#e8eef4}
+.faces figure{margin:0;text-align:center}
+.faces canvas{width:100%;aspect-ratio:1;display:block}
+.tree{margin:0;background:#f3f6f9;border:1px solid var(--line);border-radius:6px;padding:20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px}
+.tree dt{font:600 16px/1.7 ui-monospace,Consolas,monospace}
+.tree dd{margin:0;color:var(--soft)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:16px 20px 16px 0;border-top:1px solid var(--line)}
+th{width:30%;font-weight:600}
+td{color:var(--soft)}
+footer.wrap{padding-top:34px;padding-bottom:40px;color:var(--soft);font-size:16px}
+
+.go{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;border-radius:6px;padding:11px 22px}
+.go:hover{background:#ffd05e}
+.steps{margin:28px 0 24px;padding-left:1.4em}
+.steps>li{margin-bottom:30px;padding-left:6px}
+.steps>li::marker{font-weight:700;font-size:22px;color:var(--blue)}
+.cloth.small .steps p{margin:0 0 10px;font-size:17px}
+.cmd{position:relative;margin:10px 0 18px}
+.cmd pre{margin:0;background:#121922;color:#e8eef4;border-color:#121922;padding:16px 104px 16px 18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd button{position:absolute;top:9px;right:9px;font:600 15px/1 "Avenir Next","Segoe UI",system-ui,sans-serif;min-height:34px;padding:0 13px;color:#e8eef4;background:#26323f;border:0;border-radius:6px;cursor:pointer}
+.cmd button:hover{background:#35485c}
+.cloth.small .steps .note{color:var(--soft);font-size:16px}
+code{font:.92em ui-monospace,Consolas,monospace;background:#eef4fa;border-radius:4px;padding:1px 5px}
+
+@media(max-width:860px){
+  body{font-size:17px}
+  .bar{padding:12px 18px}.bar nav{gap:16px}.bar nav a:not(:last-child){display:none}
+  .wrap{padding:60px 20px 0}
+  .cloth{--g:32px;padding:26px 16px 30px}.intro{padding:24px 22px;margin-bottom:24px}.intro p{font-size:18px}
+  .screen iframe,.tries{display:none}
+  .phonedemo{display:block;width:min(300px,82%);margin:0 auto;text-decoration:none;color:var(--ink)}
+  .phonedemo img{display:block;width:100%;height:auto;border:8px solid #1b222b;border-radius:34px;box-shadow:0 20px 40px -16px rgba(16,34,58,.55)}
+  .phonedemo span{display:block;margin-top:16px;background:var(--gold);border-radius:6px;padding:12px;text-align:center;font-weight:700}
+  .moments,.two{grid-template-columns:minmax(0,1fr);gap:36px}
+  .tree{padding:16px;gap:6px 14px}
+  th,td{display:block;width:auto;padding:0}th{padding-top:14px}td{border:0;padding-bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
