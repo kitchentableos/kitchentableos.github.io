@@ -122,3 +122,4 @@ code{font:.92em ui-monospace,Consolas,monospace;background:var(--tint);border-ra
   th,td{display:block;width:auto;padding:0}th{padding-top:14px}td{border:0;padding-bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:1040px){.bar nav a:not([href="#get"]):not([href^="https"]){display:none}}
