@@ -204,10 +204,11 @@ function dayCards({calendar: c, weather: w}) {
 
 /* ---------- settings */
 let settingsTimer;
+const progress = (x) => { const n = x.state === 'loading' && /(\d+)%/.exec(x.detail); return n && h('progress', {max: 100, value: +n[1], 'aria-label': 'Download'}); };
 async function settingsPage() {
   const s = await api('/api/settings');
   clearTimeout(settingsTimer);
-  if (s.voice_state.state === 'loading') settingsTimer = setTimeout(() => { if (route()[0] === 'settings' && !document.activeElement.matches('input')) draw(); }, 2500);
+  if (s.voice_state.state === 'loading') settingsTimer = setTimeout(() => { if (route()[0] === 'settings' && !document.activeElement.matches('input, select')) draw(); }, 1500);
   const put = async (b, text) => { try { await api('/api/settings', b, 'PUT'); toast(text || 'Saved.'); draw(); } catch (e) { oops(e); } };
   const field = (k, props) => { const i = h('input', {type: 'text', value: s[k], ...props}); i.addEventListener('change', () => put({[k]: i.value})); return i; };
   const choice = (k, all) => h('select', {'aria-label': k, onchange: (e) => put({[k]: e.target.value})}, ...Object.entries(all).map(([v, t]) => h('option', {value: v, selected: v === s[k]}, t)));
@@ -222,7 +223,7 @@ async function settingsPage() {
       h('label', {}, 'Color'), h('div', {class: 'pick'}, ...s.colors.map((c) => h('button', {class: 'swatch', style: `background:rgb(${HUD_COLORS[c]})`, 'aria-label': cap(c), 'aria-pressed': String(c === s.color), onclick: () => put({color: c})}))))),
     aiCard(s, put),
     h('section', {class: 'card'}, h('h2', {}, 'Voice'), h('p', {class: 'dim'}, 'Listening and speaking both happen on the computer that runs Kitchen Table. Switching it on downloads about 270 MB, once. It needs about 1 GB of memory.'),
-      h('div', {class: 'set'}, h('label', {}, 'Voice'), h('div', {class: 'row'}, h('button', {class: s.voice_on ? '' : 'main', onclick: () => put({voice_on: !s.voice_on}, s.voice_on ? 'Voice is off.' : 'Voice is starting.')}, s.voice_on ? 'Switch off' : 'Switch on'), h('span', {class: s.voice_state.state === 'failed' ? 'err' : 'dim'}, s.voice_on ? s.voice_state.detail : 'Off'),
+      h('div', {class: 'set'}, h('label', {}, 'Voice'), h('div', {class: 'row'}, h('button', {class: s.voice_on ? '' : 'main', onclick: () => put({voice_on: !s.voice_on}, s.voice_on ? 'Voice is off.' : 'Voice is starting.')}, s.voice_on ? 'Switch off' : 'Switch on'), h('span', {class: s.voice_state.state === 'failed' ? 'err' : 'dim'}, s.voice_on ? s.voice_state.detail : 'Off'), s.voice_on && progress(s.voice_state),
         s.voice_on && s.voice_state.state === 'failed' && h('button', {onclick: () => put({voice_on: true}, 'Trying again.')}, 'Try again')),
         h('label', {}, 'Sounds like'), h('div', {class: 'row'}, choice('voice', s.voices), s.voice_state.state === 'ready' && s.voice_on && h('button', {onclick: () => sample(s.name)}, 'Listen')),
         h('label', {}, 'Speed'), field('speed', {type: 'number', min: .7, max: 1.5, step: .05, 'aria-label': 'Speed'}),
@@ -234,7 +235,27 @@ async function settingsPage() {
       h('label', {}, 'Location'), h('div', {class: 'row'}, field('weather_at', {placeholder: '38.90,-77.04', 'aria-label': 'Location'}), navigator.geolocation && window.isSecureContext && h('button', {onclick: () => navigator.geolocation.getCurrentPosition((p) => put({weather_at: `${p.coords.latitude.toFixed(2)},${p.coords.longitude.toFixed(2)}`}), () => toast('This device did not give a location.'))}, 'Use this place')),
       h('label', {}, 'Place name'), field('weather_place', {maxLength: 40, 'aria-label': 'Place name'}),
       h('small', {class: 'wide'}, 'Weather is for the United States only. The weather service gets the location, rounded to about a kilometre.'),
-      h('label', {}, 'Time zone'), h('div', {class: 'row'}, h('span', {}, s.timezone || 'not set'), s.timezone !== here && h('button', {onclick: () => put({timezone: here})}, 'Use ' + here)))))];
+      h('label', {}, 'Time zone'), h('div', {class: 'row'}, h('span', {}, s.timezone || 'not set'), s.timezone !== here && h('button', {onclick: () => put({timezone: here})}, 'Use ' + here)))),
+    s.native && programCard(s))];
+}
+/* A model on this computer: find the program, offer one that fits, and wait for the download */
+let localTimer;
+async function localBox(box, s, use, refresh) {
+  clearTimeout(localTimer);
+  let l; const show = (...x) => box.replaceChildren(...x.filter(Boolean));
+  try { l = await api('/api/local'); } catch (e) { show(h('span', {class: 'err'}, e.message)); return; }
+  const later = (ms) => { localTimer = setTimeout(() => { if (box.isConnected) localBox(box, s, use, refresh); }, ms); };
+  const ollama = l.found.find((f) => f.name === 'Ollama'), row = (...x) => h('div', {class: 'row'}, ...x);
+  if (l.get.state === 'loading') { box.dataset.was = 'loading'; show(h('span', {role: 'status'}, l.get.detail + '. You can go on meanwhile.')); return later(1500); }
+  if (box.dataset.was === 'loading' && l.get.state === 'ready') { toast('Your own model is ready.'); refresh(); return; }
+  if (!l.found.length) {
+    show(h('p', {}, 'No AI program found on this computer yet. The easiest is ', link('Ollama', 'https://ollama.com/download'), ', which is free. Install it and open it; this page notices by itself.'),
+      !l.suggest && l.memory > 0 && h('p', {class: 'err'}, `This computer has ${l.memory} GB of memory, which is too little for this. Choose another one above.`));
+    return later(4000);
+  }
+  const get = ollama && l.suggest && s.ais.local.model !== 'kitchen-table' && h('button', {class: 'main', onclick: async () => { try { await api('/api/local', {}); localBox(box, s, use, refresh); } catch (e) { oops(e); } }}, `Get a model that fits (${l.suggest.size})`);
+  show(row(h('span', {}, 'Found: ' + l.found.map((f) => f.name).join(' and ') + '.'), get, ...l.found.filter((f) => f.url !== s.local_url).map((f) => h('button', {onclick: () => use(f.url)}, `Use what ${f.name} already has`))),
+    l.get.state === 'failed' && h('p', {class: 'err'}, l.get.detail));
 }
 /* Which AI answers: one card, with only what the chosen one needs */
 const AI_TEXT = {
@@ -242,7 +263,7 @@ const AI_TEXT = {
   chatgpt: ['Your ChatGPT plan, without a key', () => ['Sign in, and answers count toward the usage of your ChatGPT plan. OpenAI is still trying this out, so it may not work for every account. Your question goes to OpenAI with the notes needed to answer it.']],
   openai: ['GPT models, with an API key', () => ['Make a key at ', link('platform.openai.com', 'https://platform.openai.com/api-keys'), ' and set a spending limit there. You pay OpenAI for what you use, separately from a ChatGPT plan. Your question goes to OpenAI with the notes needed to answer it.']],
   gemini: ['Google\'s models, with an API key', () => ['Make a key at ', link('aistudio.google.com', 'https://aistudio.google.com/apikey'), '. Your question goes to Google with the notes needed to answer it. ', h('b', {}, 'With free use, Google may use what you send to improve its products, and people may read it. For your own notes, switch on billing first.')]],
-  local: ['Ollama, LM Studio and others', () => ['Nothing leaves your computer and it costs nothing, but it needs a strong computer, and answers are slower and less reliable. This one is experimental. The guide docs/ai.md explains how to set it up.']],
+  local: ['Ollama, LM Studio and others', () => ['Nothing leaves your computer and it costs nothing, but it needs a strong computer, and answers are slower and less reliable. This one is experimental.']],
 };
 function aiCard(s, put) {
   const ai = s.ai, a = s.ais[ai], refresh = () => { draw(); hintsNow(); };
@@ -257,10 +278,11 @@ function aiCard(s, put) {
     : [h('button', {class: 'main', onclick: () => signIn(false)}, 'Continue with ChatGPT'), s.chatgpt.problem && h('button', {onclick: () => signIn(true)}, 'Use another account')])),
     s.chatgpt.problem && h('p', {class: 'err wide'}, s.chatgpt.problem));
   if (ai === 'local') {
-    const url = h('input', {type: 'text', value: s.local_url, placeholder: 'http://host.docker.internal:11434/v1', 'aria-label': 'Address'});
+    const url = h('input', {type: 'text', value: s.local_url, placeholder: 'http://127.0.0.1:11434/v1', 'aria-label': 'Address'}), box = h('div', {class: 'wide'}, h('span', {class: 'dim'}, 'Looking for Ollama or LM Studio…'));
     const use = async (v) => { await put({local_url: v, models: {local: ''}}); hintsNow(); };
     url.addEventListener('change', () => use(url.value));
-    rows.push(h('label', {}, 'Address'), url, h('span'), h('div', {class: 'row'}, h('button', {onclick: () => use('http://host.docker.internal:11434/v1')}, 'Ollama'), h('button', {onclick: () => use('http://host.docker.internal:1234/v1')}, 'LM Studio')));
+    rows.push(box, h('label', {}, 'Address'), url);
+    localBox(box, s, use, refresh);
   }
   if (ai !== 'chatgpt') rows.push(h('label', {}, 'Key'), a.from_env ? h('span', {}, 'Set outside the app.') : h('form', {class: 'row', onsubmit: (e) => { e.preventDefault(); if (key.value.trim()) saveKey(key.value.trim()); }}, key, h('button', {}, 'Save'), a.key && h('button', {type: 'button', onclick: () => saveKey('')}, 'Remove')));
   if (a.ready) {
@@ -277,6 +299,16 @@ function aiCard(s, put) {
   return h('section', {class: 'card'}, h('h2', {}, 'The AI behind it'),
     h('div', {class: 'pick ais'}, ...Object.entries(s.ais).map(([k, x]) => h('button', {'aria-pressed': String(k === ai), onclick: () => choose(k)}, h('b', {}, x.name), h('small', {style: 'display:block'}, AI_TEXT[k][0])))),
     h('p', {class: 'dim'}, ...AI_TEXT[ai][1]()), h('div', {class: 'set'}, ...rows));
+}
+function programCard(s) {
+  const auto = async (on) => { try { await api('/api/app', {autostart: on}); toast(on ? 'It will start with your computer.' : 'It will no longer start by itself.'); draw(); } catch (e) { oops(e); } };
+  const stop = async () => {
+    if (!confirm('Stop Kitchen Table? Reminders wait until you open it again.')) return;
+    try { await api('/api/app', {stop: true}); document.body.replaceChildren(h('main', {class: 'gone'}, h('h1', {}, 'Kitchen Table is stopped'), h('p', {}, 'Open it again with its icon. You can close this page.'))); } catch (e) { oops(e); }
+  };
+  return h('section', {class: 'card'}, h('h2', {}, 'This program'), h('div', {class: 'set'},
+    h('label', {}, 'With the computer'), h('div', {class: 'row'}, h('button', {onclick: () => auto(!s.autostart)}, s.autostart ? 'Do not start by itself' : 'Start by itself'), h('span', {class: 'dim'}, s.autostart ? 'Starts when you sign in, so reminders arrive.' : 'Reminders only arrive while it runs.')),
+    h('label', {}, 'Running'), h('div', {}, h('button', {onclick: stop}, 'Stop'))));
 }
 async function sample(name) {
   try {
@@ -308,6 +340,7 @@ function route() {
 }
 let drawing = 0, ready = false;
 async function draw() {
+  if (welcoming) return welcoming();
   if (!ready) return;
   const me = ++drawing, [name, arg, q] = route(), page = $('#page'), top = page.scrollTop, same = page.dataset.at === location.hash;
   const typing = same && $('#captext') ? $('#captext').value : '';
@@ -322,29 +355,63 @@ let sent = '';
 addEventListener('submit', (e) => { if (e.target.id === 'capture' && $('#captext')) sent = $('#captext').value; }, true);
 let lastHash = location.hash;
 addEventListener('hashchange', () => {
+  if (welcoming) return;
   if (location.hash === lastHash) return;
   if (dirty && dirty() && !confirm('Leave without saving?')) { history.replaceState(null, '', lastHash); return; }
   dirty = null; openMenu = ''; lastHash = location.hash; document.body.classList.remove('talking'); draw();
 });
 addEventListener('beforeunload', (e) => { if (dirty && dirty()) e.preventDefault(); });
-const calm = () => !['edit', 'new', 'settings'].includes(route()[0]) && !openMenu && !(document.activeElement && document.activeElement.matches('#page input,#page textarea,#page select')) && !document.querySelector('#page details[open]');
+const calm = () => !welcoming && !['edit', 'new', 'settings'].includes(route()[0]) && !openMenu && !(document.activeElement && document.activeElement.matches('#page input,#page textarea,#page select')) && !document.querySelector('#page details[open]');
 document.addEventListener('visibilitychange', () => { if (!document.hidden && calm()) draw(); });
 setInterval(() => { if (!document.hidden && calm()) draw(); }, 60000);
 
 const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
+/* The first visit: who, where, which AI. Then the home page. */
+function welcome(s) {
+  document.body.classList.add('welcome');
+  const name = h('input', {type: 'text', maxLength: 30, id: 'wname', autocomplete: 'given-name'}), folder = h('input', {type: 'text', value: s.folder, id: 'wfolder', spellcheck: false}), auto = h('input', {type: 'checkbox', checked: true, id: 'wauto'}), talk = h('input', {type: 'checkbox', checked: s.native, id: 'wtalk'});
+  const next = h('button', {class: 'main'}, 'Next'), err = h('p', {class: 'err', role: 'alert'});
+  const pick = h('div', {class: 'pick'}, ...Object.entries(s.characters).map(([k, c]) => h('button', {type: 'button', 'aria-pressed': String(k === s.character), onclick: async (e) => {
+    try { await api('/api/settings', {character: k}, 'PUT'); [...pick.children].forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget || b.contains(e.target)))); } catch (x) { oops(x); }
+  }}, h('b', {}, c.name), h('small', {style: 'display:block'}, c.about))));
+  $('#page').replaceChildren(h('form', {class: 'card first', onsubmit: async (e) => {
+    e.preventDefault(); next.disabled = true; err.textContent = '';
+    try {
+      if (name.value.trim()) await api('/api/settings', {address: name.value}, 'PUT');
+      await api('/api/vault', {folder: s.native ? folder.value : ''});
+      if (s.native && auto.checked) await api('/api/app', {autostart: true}).catch(oops);
+      if (talk.checked) await api('/api/settings', {voice_on: true}, 'PUT').catch(oops);
+      welcomeAi();
+    } catch (x) { err.textContent = x.message; next.disabled = false; }
+  }}, h('h1', {}, 'Welcome to your kitchen table'), h('p', {class: 'dim'}, 'Two short steps. Name, helper and AI can be changed later in Settings.'),
+    h('label', {htmlFor: 'wname'}, 'What should I call you?'), name,
+    h('label', {}, 'Who should help you?'), pick,
+    h('label', {htmlFor: 'wfolder'}, 'Where should your notes be?'), s.native ? folder : h('code', {}, s.folder),
+    h('small', {}, 'Your notes are ordinary text files that stay in this folder. If you already have a Kitchen Table folder, name that one.'),
+    s.native && h('label', {class: 'check'}, auto, 'Start with this computer, so that reminders arrive'),
+    h('label', {class: 'check'}, talk, 'Talk with me out loud'), h('small', {}, 'Answers are read aloud and you can use the microphone. All of it happens on this computer. It downloads about 270 MB, once, while you go on, and needs about 1 GB of memory.'), err, h('div', {}, next)));
+  name.focus();
+}
+function voiceLine(s) {
+  const p = h('p', {role: 'status'});
+  const show = (x) => { p.className = x.state === 'failed' ? 'err' : 'dim'; p.textContent = x.state === 'ready' ? 'Voice is on.' : x.state === 'failed' ? x.detail + ' You can go on, and try again later in Settings.' : `Voice: ${x.detail}. You can go on meanwhile.`; const bar = progress(x); if (bar) p.append(' ', bar); if (x.state === 'loading') setTimeout(look, 1500); };
+  const look = async () => { if (p.isConnected) show((await api('/api/settings').catch(() => ({voice_state: {state: 'loading', detail: 'Starting voice'}}))).voice_state); };
+  show(s.voice_state); return p;
+}
+async function welcomeAi() {
+  const s = await api('/api/settings');
+  const put = async (b, text) => { try { await api('/api/settings', b, 'PUT'); if (text) toast(text); again(); } catch (e) { oops(e); } };
+  const again = () => welcomeAi();
+  const done = () => { document.body.classList.remove('welcome'); welcoming = null; location.hash = '#home'; begin(); };
+  welcoming = again;
+  $('#page').replaceChildren(h('div', {class: 'first'}, h('h1', {}, 'Which AI should answer?'), h('p', {class: 'dim'}, 'Notes, to-dos and reminders work without one, so you can also do this later.'), aiCard(s, put), s.voice_on && voiceLine(s),
+    h('div', {class: 'row'}, h('button', {class: s.ready ? 'main' : '', onclick: done}, s.ready ? 'Done, open my table' : 'Skip for now'))));
+}
+let welcoming = null;
 async function begin() {
   const s = await api('/api/settings');
   if (!s.timezone && here) await api('/api/settings', {timezone: here}, 'PUT').catch(() => {});
-  if (!s.vault) {
-    const name = h('input', {type: 'text', maxLength: 30, 'aria-label': 'Your first name'});
-    const make = h('button', {class: 'main'}, 'Create my vault');
-    $('#page').replaceChildren(h('form', {class: 'card', style: 'max-width:560px;margin:8vh auto', onsubmit: async (e) => {
-      e.preventDefault(); make.disabled = true;
-      try { if (name.value.trim()) await api('/api/settings', {address: name.value}, 'PUT'); await api('/api/vault', {}); location.hash = '#home'; begin(); } catch (x) { oops(x); make.disabled = false; }
-    }}, h('h1', {}, 'Welcome'), h('p', {}, 'Kitchen Table keeps your notes, plans and to-dos as plain text files in one folder, your vault. That folder is still empty: ', h('code', {}, s.folder)),
-      h('p', {}, h('label', {}, 'What should I call you?', h('br'), name)), make));
-    return;
-  }
+  if (!s.vault) return welcome(s);
   ready = true; draw(); hintsNow();
 }
 if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('/sw.js').catch(() => {});

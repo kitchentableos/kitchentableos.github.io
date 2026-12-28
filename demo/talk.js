@@ -10,6 +10,7 @@ function setState(s) {
 }
 const settle = () => setState(sources.length ? 'speaking' : busy ? 'thinking' : micOn ? 'listening' : 'idle');
 function add(el) { $('#log').append(el); $('#log').scrollTop = 1e9; $('#hints').hidden = true; return el; }
+const note = (text) => add(h('div', {class: 'quiet'}, text));
 function showTurns(turns) {
   $('#log').replaceChildren(); answerEl = null;
   for (const t of turns) add(t.role === 'user' ? h('div', {class: 'u'}, t.text) : h('div', {class: 'a'}, ...markdown(t.text)));
@@ -34,6 +35,7 @@ function connect() {
     else if (m.type === 'style') restyle(m);
     else if (m.type === 'turns') { if (!busy) showTurns(m.turns); if (m.changed && calm()) draw(); }
     else if (m.type === 'you') { dropping = false; busy = true; answerEl = null; answerText = ''; add(h('div', {class: 'u'}, m.text)); settle(); }
+    else if (m.type === 'quiet') { note(m.text); answerEl = null; answerText = ''; }
     else if (m.type === 'state') { busy = true; settle(); }
     else if (m.type === 'text') { if (dropping) return; answerText += m.text; answerEl ||= add(h('div', {class: 'a'})); answerEl.replaceChildren(...markdown(answerText)); $('#log').scrollTop = 1e9; }
     else if (m.type === 'card') { add(cardChip(m.card)); answerEl = null; answerText = ''; }
@@ -43,6 +45,8 @@ function connect() {
   ws.onclose = () => { busy = false; $('#state').textContent = 'connecting'; setTimeout(connect, 2000); };
 }
 function restyle(s) {
+  if (style.voice === 'loading' && s.voice === 'ready') toast('Voice is on.');
+  if (style.voice === 'loading' && s.voice === 'failed') toast('Voice could not start. Settings says why.');
   style = s; hud.setLook(s.look, s.color);
   document.documentElement.style.setProperty('--acc', `rgb(${HUD_COLORS[s.color]})`);
   document.querySelectorAll('.ainame').forEach((e) => { e.textContent = s.name; }); document.title = s.name;
@@ -53,7 +57,7 @@ function say(text) { document.body.classList.add('talking'); soundOn(); hush(); 
 function halt() { hush(); if (busy) { dropping = true; send({type: 'stop'}); } settle(); }
 
 /* ---------- sound out */
-let ctx, analyser, sources = [], playhead = 0, round = 0, order = Promise.resolve();
+let ctx, analyser, sources = [], playhead = 0, round = 0, order = Promise.resolve(), held = false;
 function soundOn() {                                   // from a tap or a key: browsers allow sound only after one
   if (!ctx) { ctx = new AudioContext(); analyser = ctx.createAnalyser(); analyser.fftSize = 1024; analyser.connect(ctx.destination); }
   return ctx.state === 'running' ? Promise.resolve() : ctx.resume().catch(() => {});
@@ -65,8 +69,11 @@ function play(wav) {
     const s = ctx.createBufferSource(); s.buffer = buf; s.connect(analyser);
     const at = Math.max(ctx.currentTime + .03, playhead); s.start(at); playhead = at + buf.duration + .12;
     sources.push(s); s.onended = () => { sources = sources.filter((x) => x !== s); settle(); }; settle();
-  }).catch(() => {});
+    if (ctx.state !== 'running') await Promise.race([soundOn(), new Promise((ok) => setTimeout(ok, 1500))]);
+    if (ctx.state !== 'running' && mine === round && !held) { held = true; note('Your browser is holding back the sound. Click anywhere to hear me.'); }
+  }).catch((e) => { if (!held) { held = true; note('This browser could not play the sound: ' + e.message); } });
 }
+for (const k of ['pointerdown', 'keydown']) addEventListener(k, () => { held = false; if (ctx) soundOn(); });
 function hush() { round++; for (const s of sources) try { s.stop(); } catch (e) { /* not started */ } sources = []; playhead = 0; }
 
 /* ---------- sound in */

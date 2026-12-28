@@ -117,7 +117,7 @@
   <section id="private" class="wrap">
     <h2>What leaves your computer</h2>
     <table>
-      <tr><th scope="row">Your notes and settings</th><td>Stay in a folder and a Docker volume on your computer.</td></tr>
+      <tr><th scope="row">Your notes and settings</th><td>Stay in two folders on your computer: one for your notes, one for the app.</td></tr>
       <tr><th scope="row">A question to the assistant</th><td>Goes to the AI service you chose, with your open to-dos and reminders, what you wrote about yourself, and the notes it looks up for the answer. With a model on your own computer, it goes nowhere.</td></tr>
       <tr><th scope="row">Your voice</th><td>Is turned into text on your computer. The recording goes nowhere.</td></tr>
       <tr><th scope="row">Weather, calendar, notifications</th><td>Off until you switch them on. The weather service gets a rough location, and notifications travel encrypted.</td></tr>
@@ -140,20 +140,29 @@
   <section id="get" class="cloth small">
     <div class="intro">
       <h2>Set it up</h2>
-      <p>You need a Windows, Mac or Linux computer. An AI tool that can work in a folder does the rest with you: it checks what is missing, creates your notes folder, fills it in through a short conversation and starts the app.</p>
+      <p>For Windows, Linux, and Macs with an Apple chip. It takes a few minutes and about 500 MB, and you don't need to be an administrator.</p>
       <ol class="steps">
-        <li><h3>Get the folder</h3>
-          <div class="cmd"><pre>git clone https://github.com/cttech360/kitchen-table-os.git
-cd kitchen-table-os</pre><button type="button">Copy</button></div>
-          <p class="note">Kitchen Table is being tried out by a few friends first. If GitHub says “not found”, ask the person who sent you here for access.</p></li>
-        <li><h3>Ask your AI tool to set it up</h3>
-          <p>In <b>Claude Code</b>, open the folder and type:</p>
-          <div class="cmd"><pre>/setup</pre><button type="button">Copy</button></div>
-          <p>In <b>Codex, Gemini CLI, Cursor</b> or another one, say:</p>
-          <div class="cmd"><pre>Read AGENTS.md and set up Kitchen Table with me.</pre><button type="button">Copy</button></div></li>
+        <li><h3>Install it</h3>
+          <h4>On Windows</h4>
+          <p><a class="go" href="https://github.com/cttech360/kitchen-table-os/archive/refs/heads/main.zip">Download for Windows</a></p>
+          <p>Right-click the downloaded file and choose <b>Extract All</b>. In the new folder, double-click <b>Install Kitchen Table</b>.</p>
+          <p class="note">Windows may warn about an unknown publisher, because we have not paid for a certificate. Choose <b>More info</b>, then <b>Run anyway</b>.</p>
+          <h4>On a Mac or Linux</h4>
+          <p>Open Terminal, paste this and press Enter:</p>
+          <div class="cmd"><pre>curl -fsSL https://raw.githubusercontent.com/cttech360/kitchen-table-os/main/install.sh | sh</pre><button type="button">Copy</button></div></li>
+        <li><h3>Answer a few questions</h3>
+          <p>Your browser opens and asks for your name, who should help you, where to keep your notes, whether to talk out loud, and which AI to use. You can change your mind later in Settings.</p></li>
+        <li><h3>Sit down</h3>
+          <p>From now on, open it with the <b>Kitchen Table</b> icon. To update, do step 1 again. If you ever remove it, your notes stay.</p></li>
       </ol>
-      <p><b>No AI tool?</b> On Windows, double-click <code>start.cmd</code>. On a Mac or Linux, run <code>./start.sh</code>. It helps you get <a href="https://docs.docker.com/get-started/get-docker/">Docker</a>, which Kitchen Table runs in, and opens the page. Add <code>demo</code> to look around with a made-up person's notes first.</p>
-      <p>Kitchen Table is free and open source under the MIT license.</p>
+      <details><summary>Let your AI tool set it up with you</summary>
+        <p>It creates your notes folder, fills it in through a short conversation and installs the app. <a href="https://github.com/cttech360/kitchen-table-os/archive/refs/heads/main.zip">Download the folder</a>, unpack it and open it in your tool. In <b>Claude Code</b>, type:</p>
+        <div class="cmd"><pre>/setup</pre><button type="button">Copy</button></div>
+        <p>In <b>Codex, Gemini CLI, Cursor</b> or another one, say:</p>
+        <div class="cmd"><pre>Read AGENTS.md and set up Kitchen Table with me.</pre><button type="button">Copy</button></div></details>
+      <details><summary>Run it on a server, or on a Mac with an Intel chip</summary>
+        <p>Use <a href="https://docs.docker.com/get-started/get-docker/">Docker</a>. <a href="https://github.com/cttech360/kitchen-table-os/archive/refs/heads/main.zip">Download the folder</a>, unpack it and run <code>./start.sh</code> in it, or <code>start.cmd</code> on Windows. It checks what is missing and opens the page. The <a href="https://github.com/cttech360/kitchen-table-os#or-with-docker">guide</a> also covers cloud servers.</p></details>
+      <p>Kitchen Table is free and <a href="https://github.com/cttech360/kitchen-table-os">open source</a> under the MIT license.</p>
     </div>
   </section>
 </main>

@@ -24,7 +24,7 @@
   const people = {norm: {name: 'Norm', look: 'globe', color: 'gold', voice: 'am_michael'}, sterling: {name: 'Sterling', look: 'rings', color: 'cyan', voice: 'sterling'}};
   const CLAUDE = {'claude-opus-5-6': 'Opus 5.6: most capable', 'claude-sonnet-5-6': 'Sonnet 5.6: quick and capable, costs less', 'claude-haiku-5-5': 'Haiku 5.5: fastest, costs least'};
   const ais = () => Object.fromEntries([['claude', 'Claude'], ['chatgpt', 'ChatGPT plan'], ['openai', 'OpenAI'], ['gemini', 'Gemini'], ['local', 'On your computer']].map(([k, name]) => [k, {name, ready: k === 'claude', key: k === 'claude', from_env: false, model: k === 'claude' ? set.models.claude || 'claude-opus-5-6' : ''}]));
-  const settings = () => ({...set, calendars: 1, ready: true, chatgpt: {email: '', problem: ''}, ais: ais(), vault: true, notes: paths().length, folder: 'this demo', version: 'demo', devices: 0, voice_state: {state: 'off', detail: ''},
+  const settings = () => ({...set, native: false, autostart: false, calendars: 1, ready: true, chatgpt: {email: '', problem: ''}, ais: ais(), vault: true, notes: paths().length, folder: 'this demo', version: 'demo', devices: 0, voice_state: {state: 'off', detail: 'The demo has no voice.'},
     characters: {norm: {name: 'Norm', about: 'Easygoing and plain-spoken'}, sterling: {name: 'Sterling', about: 'A composed British butler'}}, looks: ['rings', 'liquid', 'waves', 'globe', 'bars', 'face'], colors: ['cyan', 'emerald', 'gold', 'coral', 'violet', 'white'],
     voices: {am_michael: 'Michael, American', sterling: 'Sterling, British'}});
 
@@ -68,6 +68,8 @@
     'GET /api/settings': () => settings(),
     'PUT /api/settings': (b) => { Object.assign(set, b.character ? {...people[b.character], ...b} : b); socket && socket.push({type: 'style', ...style()}); return settings(); },
     'GET /api/models': () => CLAUDE,
+    'GET /api/local': () => ({found: [{name: 'Ollama', url: 'http://127.0.0.1:11434/v1'}], get: {state: 'idle', detail: ''}, memory: 16, suggest: {model: 'qwen3:4b-instruct', size: '2.5 GB'}}),
+    'POST /api/local': () => bad('The demo does not download a model.'),
     'POST /api/chatgpt': () => bad('The demo does not sign in anywhere.'),
     'POST /api/chatgpt/out': () => ({confirmed: true}),
     'POST /api/key': () => bad('The demo does not take a key.'),
