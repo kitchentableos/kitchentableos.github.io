@@ -20,7 +20,7 @@ a{color:var(--blue);text-underline-offset:3px}
 .bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 28px}
 .brand{font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
 .bar nav{display:flex;gap:22px}
-.bar nav a{color:var(--soft);text-decoration:none;font-size:16px}
+.bar nav a{white-space:nowrap;color:var(--soft);text-decoration:none;font-size:16px}
 .bar nav a:hover{color:var(--ink);text-decoration:underline}
 
 /* the tablecloth: blue gingham, two translucent stripes that darken where they cross */
@@ -122,4 +122,4 @@ code{font:.92em ui-monospace,Consolas,monospace;background:var(--tint);border-ra
   th,td{display:block;width:auto;padding:0}th{padding-top:14px}td{border:0;padding-bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:1040px){.bar nav a:not([href="#get"]):not([href^="https"]){display:none}}
+@media(max-width:1160px){.bar nav a:not([href="#get"]):not([href^="https"]){display:none}}
