@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="bar"><a class="brand" href="#top">Kitchen Table OS</a><nav aria-label="On this page"><a href="#day">A day with it</a><a href="#files">Your files</a><a href="#private">Privacy</a><a href="#ai">Which AI</a><a href="#get">Set it up</a><a href="#phone">On your phone</a><button id="theme" type="button" hidden></button></nav></header>
+<header class="bar"><a class="brand" href="#top">Kitchen Table OS</a><nav aria-label="On this page"><a href="#day">A day with it</a><a href="#files">Your files</a><a href="#yours">Make it yours</a><a href="#private">Privacy</a><a href="#ai">Which AI</a><a href="#get">Set it up</a><a href="#phone">On your phone</a><button id="theme" type="button" hidden></button></nav></header>
 
 <main id="top">
   <section class="cloth">
@@ -112,6 +112,32 @@
       <p>Everything lives in one ordinary folder of text files. Open it in Obsidian, Notepad or any other editor, and change things there if you like. The app picks it up.</p>
       <p>Stop using the app, and you still have all of it. You can also use only the folder: it comes with a morning brief, a wrap-up and a weekly review for Claude Code and other AI tools.</p>
     </div>
+  </section>
+
+  <section id="yours" class="wrap">
+    <h2>Make it yours</h2>
+    <p>Kitchen Table grew out of one person's own setup, which plans the week, several projects and a small homelab from the same table. This is how that one is used. Yours can go another way.</p>
+    <div class="two own">
+      <table>
+        <tr><th scope="row">Goals and to-dos</th><td>Three goals for the quarter, a short list for the week, and reminders by voice. The morning brief starts from there. <em>Comes with it</em></td></tr>
+        <tr><th scope="row">Apps and websites</th><td>Every app, website and git repository has one project file: its goal, the next step, what was decided and why. An AI coding tool reads that file first and writes down what it changed. <em>Comes with it</em></td></tr>
+        <tr><th scope="row">House and family plans</th><td>A repair or a trip is a project too, with its own steps, dates and notes. <em>Comes with it</em></td></tr>
+        <tr><th scope="row">Machines and services</th><td>An extra page shows each computer, its containers, backups and disk health. It sends an alert to the phone when something stops, and the assistant can say what is wrong. <em class="add">Added to it</em></td></tr>
+        <tr><th scope="row">Stalled work</th><td>The weekly review looks at the git history and asks about projects that have not moved. <em class="add">Added to it</em></td></tr>
+      </table>
+      <figure class="rack"><div role="img" aria-label="Drawing of an extra page called Homelab. Three machines: attic server, all 14 containers running; mini, all 9 running, backup 4 hours ago; old laptop, 1 of 6 containers stopped.">
+        <b>Homelab</b>
+        <p><i class="ok"></i><span>Attic server<small>14 of 14 containers running</small></span></p>
+        <p><i class="ok"></i><span>Mini<small>9 of 9 running, backup 4 hours ago</small></span></p>
+        <p><i class="bad"></i><span>Old laptop<small>5 of 6 running: photos stopped at 7:12 AM</small></span></p>
+        <q>The photo service on the old laptop stopped this morning. Everything else is fine, and last night's backups worked.</q>
+      </div><figcaption>An idea of such an extra page, with made-up machines. It does not come with Kitchen Table.</figcaption></figure>
+    </div>
+    <h3>How to add something</h3>
+    <p>The notes are plain files and the app is small and open source, so an AI coding tool can shape both. Open your notes folder in one and ask for what you need:</p>
+    <div class="cmd"><pre>Make a project file for each of my git repositories, with its goal and the next step.</pre><button type="button">Copy</button></div>
+    <p>For a new page in the app, open the downloaded app folder instead. When it is done, run the installer from that folder.</p>
+    <div class="cmd"><pre>Read AGENTS.md. Add a page that shows whether my servers and containers are running. Only look, never change anything on them.</pre><button type="button">Copy</button></div>
   </section>
 
   <section id="private" class="wrap">
