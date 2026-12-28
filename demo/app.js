@@ -229,6 +229,7 @@ async function settingsPage() {
         h('label', {}, 'Speed'), field('speed', {type: 'number', min: .7, max: 1.5, step: .05, 'aria-label': 'Speed'}),
         h('label', {}, 'Typed questions'), h('select', {'aria-label': 'Typed questions', onchange: (e) => put({speak: e.target.value === '1'})}, h('option', {value: '1', selected: s.speak}, 'Answer aloud too'), h('option', {value: '', selected: !s.speak}, 'Answer in writing only')))),
     h('section', {class: 'card'}, h('h2', {}, 'Notifications on this device'), await pushBox(s)),
+    devicesCard(s, put),
     h('section', {class: 'card'}, h('h2', {}, 'Calendar and weather'), h('div', {class: 'set'},
       h('label', {}, 'Calendar link'), h('form', {class: 'row', onsubmit: (e) => { e.preventDefault(); if (cal.value.trim()) put({calendars: cal.value.split(/[\s,]+/)}, 'Calendar saved.'); }}, cal, h('button', {}, 'Save'), s.calendars > 0 && h('button', {type: 'button', onclick: () => put({calendars: []}, 'Calendar removed.')}, 'Remove')),
       h('small', {class: 'wide'}, 'In Google Calendar: Settings, your calendar, "Secret address in iCal format". Kitchen Table only reads it. The link works like a password, so do not share it. Several links: separate them with a comma.'),
@@ -237,6 +238,20 @@ async function settingsPage() {
       h('small', {class: 'wide'}, 'Weather is for the United States only. The weather service gets the location, rounded to about a kilometre.'),
       h('label', {}, 'Time zone'), h('div', {class: 'row'}, h('span', {}, s.timezone || 'not set'), s.timezone !== here && h('button', {onclick: () => put({timezone: here})}, 'Use ' + here)))),
     s.native && programCard(s))];
+}
+/* Reaching Kitchen Table from a phone: the command with the right number in it, and who gets in */
+const GUIDES = 'https://github.com/cttech360/kitchen-table-os/blob/main/docs/';
+function devicesCard(s, put) {
+  const demo = s.version === 'demo', local = demo || ['localhost', '127.0.0.1'].includes(location.hostname), list = (t) => t.split(/[\s,]+/).filter(Boolean);
+  const many = (k, props) => { const i = h('input', {type: 'text', value: s[k].join(', '), spellcheck: false, ...props}); i.addEventListener('change', () => put({[k]: list(i.value)})); return i; };
+  return h('section', {class: 'card'}, h('h2', {}, 'Phone and other devices'),
+    ...(local ? [h('p', {}, 'Install ', link('Tailscale', 'https://tailscale.com/download'), ' on this computer and on your phone, with the same account. Then run this in a terminal here:'), h('pre', {}, `tailscale serve --bg ${demo ? 7940 : location.port || 80}`),
+      h('p', {class: 'dim'}, 'It answers with a private https address for your phone. ', link('Step by step', GUIDES + 'tailscale.md'), ', also for Macs and Linux.')]
+      : [h('p', {class: 'dim'}, `This device is connected through ${location.hostname}. `, link('More about this', GUIDES + 'tailscale.md'))]),
+    h('div', {class: 'set'}, h('label', {}, 'Who may open it'), many('allowed', {placeholder: 'Everyone in your Tailscale network', 'aria-label': 'Who may open it'}),
+      h('small', {class: 'wide'}, 'Only needed if you share your Tailscale network. Give the names people sign in to Tailscale with, yours too. This computer itself always gets in.'),
+      h('label', {}, 'Your own address'), many('hosts', {placeholder: 'table.example.com', 'aria-label': 'Your own address'}),
+      h('small', {class: 'wide'}, 'Only if you have your own domain, or use NetBird. ', link('How that works', GUIDES + 'own-domain.md'))));
 }
 /* A model on this computer: find the program, offer one that fits, and wait for the download */
 let localTimer;
@@ -318,7 +333,7 @@ async function sample(name) {
   } catch (e) { oops(e); }
 }
 async function pushBox(s) {
-  if (!window.isSecureContext || !('serviceWorker' in navigator)) return h('p', {class: 'dim'}, 'These need a secure address. Open Kitchen Table through Tailscale: docs/tailscale.md explains how.');
+  if (!window.isSecureContext || !('serviceWorker' in navigator)) return h('p', {class: 'dim'}, 'These need a secure address. Below, under Phone and other devices, is how to get one.');
   if (!('PushManager' in window)) return h('p', {class: 'dim'}, /iPhone|iPad/.test(navigator.userAgent) ? 'On an iPhone or iPad: tap Share, then Add to Home Screen, and open Kitchen Table from there.' : 'This browser does not support notifications.');
   const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
   const on = async () => {

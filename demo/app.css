@@ -58,7 +58,7 @@ small{font-size:13px}
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
 .board .card.off{opacity:.7}
 .note a{color:var(--acc);overflow-wrap:anywhere}
-.note pre{background:#0e141b;padding:12px;border-radius:9px;overflow:auto}
+.note pre,.card pre{background:#0e141b;padding:12px;border-radius:9px;overflow:auto}
 .note code{background:#0e141b;padding:1px 5px;border-radius:5px}
 .note{overflow-wrap:anywhere}
 .note table{border-collapse:collapse;display:block;overflow:auto}

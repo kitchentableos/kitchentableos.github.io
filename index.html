@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="bar"><a class="brand" href="#top">Kitchen Table OS</a><nav aria-label="On this page"><a href="#day">A day with it</a><a href="#files">Your files</a><a href="#private">Privacy</a><a href="#ai">Which AI</a><a href="#get">Set it up</a><button id="theme" type="button" hidden></button></nav></header>
+<header class="bar"><a class="brand" href="#top">Kitchen Table OS</a><nav aria-label="On this page"><a href="#day">A day with it</a><a href="#files">Your files</a><a href="#private">Privacy</a><a href="#ai">Which AI</a><a href="#get">Set it up</a><a href="#phone">On your phone</a><button id="theme" type="button" hidden></button></nav></header>
 
 <main id="top">
   <section class="cloth">
@@ -121,7 +121,7 @@
       <tr><th scope="row">A question to the assistant</th><td>Goes to the AI service you chose, with your open to-dos and reminders, what you wrote about yourself, and the notes it looks up for the answer. With a model on your own computer, it goes nowhere.</td></tr>
       <tr><th scope="row">Your voice</th><td>Is turned into text on your computer. The recording goes nowhere.</td></tr>
       <tr><th scope="row">Weather, calendar, notifications</th><td>Off until you switch them on. The weather service gets a rough location, and notifications travel encrypted.</td></tr>
-      <tr><th scope="row">Your phone</th><td>Connects through Tailscale, a private network between your own devices. Nothing is opened to the internet.</td></tr>
+      <tr><th scope="row">Your phone</th><td>Connects through a private network between your own devices, such as Tailscale. Nothing is opened to the internet. <a href="#phone">How to set it up</a></td></tr>
     </table>
   </section>
 
@@ -171,6 +171,17 @@
         <div class="cmd"><pre>sh ~/.local/share/kitchen-table/app/install.sh uninstall</pre><button type="button">Copy</button></div></details>
       <p>Kitchen Table is free and <a href="https://github.com/cttech360/kitchen-table-os">open source</a> under the MIT license.</p>
     </div>
+  </section>
+
+  <section id="phone" class="wrap">
+    <h2>Then put it on your phone</h2>
+    <p>Kitchen Table answers only on the computer it runs on. Tailscale connects your phone to that computer privately, wherever you are. It is free for personal use, and there are no names, DNS or router settings to arrange.</p>
+    <ol class="steps">
+      <li><h3>Connect the two</h3><p>Install <a href="https://tailscale.com/download">Tailscale</a> on the computer and on your phone, and sign in to the same account on both.</p></li>
+      <li><h3>Get your private address</h3><p>In Kitchen Table, open <b>Settings</b>, <b>Phone and other devices</b>. It shows one command. Run it in a terminal on that computer, and you get an address that ends in <b>ts.net</b>. The first time, it may ask you to switch on HTTPS.</p></li>
+      <li><h3>Open it on your phone</h3><p>Go to that address with Tailscale switched on, then add it to your home screen. The microphone and notifications work there too. Leave the computer on: your phone talks to it directly.</p></li>
+    </ol>
+    <p>The <a href="https://github.com/cttech360/kitchen-table-os/blob/main/docs/tailscale.md">full guide</a> also covers sharing a network with others. Prefer <b>NetBird</b>, or an address in <b>your own domain</b>? That takes a domain and a small web server: <a href="https://github.com/cttech360/kitchen-table-os/blob/main/docs/own-domain.md">here is how</a>.</p>
   </section>
 </main>
 <footer class="wrap"><p>Speech is English only and weather covers the United States only, for now. One table, one person.</p></footer>
